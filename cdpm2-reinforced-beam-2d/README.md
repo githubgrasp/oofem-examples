@@ -32,7 +32,7 @@ cd oofem-examples/cdpm2-reinforced-beam-2d
 docker run --rm -v "$PWD":/work ghcr.io/githubgrasp/oofem-public:latest bash run.sh
 ```
 
-The analysis takes about 5 minutes. The committed `ld.dat` already
+The analysis takes about 8 minutes. The committed `ld.dat` already
 holds the result, so to rebuild **only the figure**:
 
 ```bash
@@ -123,23 +123,25 @@ rotation (`dofidmask 3 1 2 6 bc 3 1 0 1`).
 
 Indirect displacement control (arc length with `hpcmode 2`) in one
 metastep: the vertical displacement of the load point (node 15) increases by
-10 &micro;m per step, for 195 steps. Step 196, during the drop after the
-peak, does not converge with this control, so the analysis ends at step 195.
+10 &micro;m per step, for 220 steps. The load passes the peak at step 205 and
+then decreases gradually, without a sudden drop, to the end of the run.
 
 ## Results
 
 ![Load vs midspan deflection: frame and truss reinforcement with bond-slip, perfect bond and experiment](ld.png)
 
-- **Pre-peak:** the frame and the truss model follow the same curve up to
-  about 1.9 mm (50 kN), close to the experimental points at 30, 40 and
-  50 kN.
-- **Peak:** 50.8 kN at a midspan deflection of 1.99 mm (step 191). With
-  truss reinforcement the peak is 58.1 kN at 2.54 mm. The last recorded
-  experimental point is 60 kN at 2.57 mm.
-- **Post-peak:** the load decreases to 49.7 kN at 2.03 mm (step 195).
-- **Failure pattern:** at the peak (steps 185 to 195), damage grows at the
-  tip of the diagonal crack (x = 0.89-0.93 m, y = 0.20-0.23 m) and in a
-  crack along the top of the bar (y = 0.058-0.064 m, x = 0.65-0.68 m).
+- **Pre-peak:** the frame and the truss model follow nearly the same curve
+  up to about 2.0 mm (53 kN), the frame model at most 0.7 kN higher, close
+  to the experimental points at 30, 40 and 50 kN.
+- **Peak:** 54.4 kN at a midspan deflection of 2.14 mm (step 205). With
+  truss reinforcement the first peak is 53.2 kN at 2.10 mm and the maximum
+  53.7 kN at 2.77 mm. The last recorded experimental point is 60 kN at
+  2.57 mm.
+- **Post-peak:** the load decreases to 50.5 kN at 2.29 mm (step 220).
+- **Failure pattern:** around the peak (steps 195 to 215), damage grows at
+  the tip of the diagonal crack, which moves up towards the loading plate
+  (x = 0.84-1.00 m, y = 0.17-0.26 m), and along the bar, in the cover and
+  along the top of the bar (x = 0.59-0.79 m, y = 0.01-0.064 m).
 
 ## Related work
 

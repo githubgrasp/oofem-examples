@@ -1,7 +1,7 @@
 oofem.out
 Leonhardt and Walther shear beam no. 5, plane stress, CDPM2 crack band, bond-slip, reinforcement as frame (lattice2d)
 NonLinearStatic nmsteps 1 nsteps 1 profileopt 1 nmodules 1 lstype 4 smtype 8 contextoutputstep 1000
-nsteps 195 rtolv 1.e-3 stiffMode 2 maxiter 100000 reqiterations 100000 controllmode 0 psi 0.0 hpcmode 2 hpc 2 15 2 hpcw 1 -1 steplength 1.e-5 minsteplength 1.e-5 donotfixload lstype 4 smtype 8 manrmsteps 10
+nsteps 220 rtolv 1.e-3 stiffMode 2 maxiter 100000 reqiterations 100000 controllmode 0 psi 0.0 hpcmode 2 hpc 2 15 2 hpcw 1 -1 steplength 1.e-5 minsteplength 1.e-5 donotfixload lstype 4 smtype 8 manrmsteps 10
 vtkxml primvars 1 1 cellvars 4 1 4 13 27 tstep_step 5 domain_all
 domain 2dplanestress
 OutputManager tstep_all dofman_output {15 4}

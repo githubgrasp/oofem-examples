@@ -113,8 +113,8 @@ energy is the area under the load vs **load-point deflection** curve
 (`u_y(node 17)`, column 4 of `ld.dat`) divided by the ligament area
 `A_lig = b*(D - a) = 0.04*0.35 = 0.014 m^2`. Run to near-complete separation (load to 0),
 the recovered `G_F` converges to the input `G_f = 60 J/m^2` from above as the
-ligament mesh is refined (Coarse 80.5 to Medium 67.3 to Fine 62.1 J/m<sup>2</sup>, i.e.
-Fine within ~4 %). This is a direct check of the input fracture energy and of the
+ligament mesh is refined (Coarse 83.4 to Medium 68.6 to Fine 63.2 J/m<sup>2</sup>, i.e.
+Fine within ~5 %). This is a direct check of the input fracture energy and of the
 mesh objectivity of the crack-band regularisation.
 
 ## Related work

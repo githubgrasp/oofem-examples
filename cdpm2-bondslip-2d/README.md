@@ -30,7 +30,7 @@ cd oofem-examples/cdpm2-bondslip-2d
 docker run --rm -v "$PWD":/work ghcr.io/githubgrasp/oofem-public:latest bash run.sh
 ```
 
-The analysis takes about 8 minutes. The committed `ld.dat` already
+The analysis takes about 13 minutes. The committed `ld.dat` already
 holds the result, so to rebuild **only the figure**:
 
 ```bash
@@ -58,8 +58,9 @@ Load and deflection are derived from `ld.dat` as:
 
 Column 3 is the vertical displacement of the load point (node 15, centre of
 the loading plate). Columns 4 and 5 are the vertical displacements of the
-control nodes 505 and 618; their difference (col5 - col4) is the quantity
-controlled after the peak (see [Load control](#load-control)).
+nodes 505 and 618, on either side of the element row just above the bars;
+their difference (col5 - col4) is the opening across that row (see
+[Load control](#load-control)).
 
 `bash clean.sh` removes the generated outputs. It keeps the committed inputs,
 `ld.dat`, `ld-perfect.dat`, `experiment.dat` and the figure.
@@ -119,33 +120,19 @@ its own `u_x = 0`, because the bar no longer follows the concrete in x.
 ### Load control
 
 As in `cdpm2-reinforced-2d`, indirect displacement control (arc length with
-`hpcmode 2`) in two metasteps:
+`hpcmode 2`), here in a single metastep: the vertical displacement of the
+load point (node 15) increases by 10 &micro;m per step, for 300 steps. All
+300 steps converge, through the peak and the drop after it.
 
-1. Up to the peak (244 steps): the vertical displacement of the load point
-   (node 15) increases by 10 &micro;m per step.
-2. Through the snap-back (100 steps): the controlled quantity is the
-   vertical relative displacement `u_y(618) - u_y(505)` across the element
-   row just above the bars, at x = 0.74-0.75 m
-   (`hpc 4 618 2 505 2 hpcw 2 1 -1`), increased by 0.1 &micro;m per step.
-
-The control nodes were chosen from the failure pattern. A run with
-load-point control alone passes the peak, but the load then drops in a
-single step, from 58 to about 45 kN. In that step the concrete above the bars
-cracks along them between x = 0.67 and 0.77 m (damage goes to 1 in one
-step). Nodes 505 and 618 lie on either side of that crack. Several other
-choices were tried and also jumped in one step: a weighted sum of load-point
-displacement and the opening across the bars at x = 0.75 m (nodes 18 and
-19), and horizontal relative displacements in the web.
-
-Nodes 505 and 618 are ordinary mesh nodes, not T3D vertices: regenerating
-the mesh with the same `mesh.in` and `-d 0.02` gives the same node numbers,
-but a different mesh needs new control nodes. Fixing two vertices at and
-above the bar instead changes the mesh, and with those the analysis failed
-(elements deleted after the plastic return of CDPM2 did not converge). The
-control that works depends on the failure pattern of the particular mesh,
-so the practical procedure is to run with load-point control first, look
-at where the crack localises at the jump, and then choose the control nodes
-across it.
+A two-metastep control was also tried: load-point control for 244 steps,
+then the vertical relative displacement `u_y(618) - u_y(505)` across the
+element row just above the bars at x = 0.74-0.75 m
+(`hpc 4 618 2 505 2 hpcw 2 1 -1`, 0.1 &micro;m per step), chosen to follow a
+snap-back driven by a crack along the bars. With the present model the
+load-point control has already passed the first peak at step 244, and the
+first step of the second metastep did not converge (several thousand
+iterations). Load-point control alone is sufficient here. Nodes 505 and 618
+are still written to `ld.dat` (columns 4 and 5).
 
 ## Results
 
@@ -155,19 +142,19 @@ across it.
   (30, 40 and 50 kN). With perfect bond the beam is too stiff once the
   flexural cracks form, because the bars cannot slip and the cracks stay
   narrower.
-- **Peak:** 58.1 kN at a midspan deflection of 2.54 mm (step 244). The last
+- **First peak and recovery:** a first peak of 53.2 kN at 2.10 mm
+  (step 201), when the diagonal crack runs up towards the loading plate
+  (x = 0.89-1.00 m, y = 0.20-0.24 m). The load drops to 51.0 kN at 2.30 mm
+  (step 222) and then rises again while the crack tip is arrested below the
+  loading plate and a crack along the top of the bars grows towards the
+  support (x = 0.51-0.64 m, y = 0.058-0.064 m).
+- **Peak:** 53.7 kN at a midspan deflection of 2.77 mm (step 268). The last
   recorded experimental point is 60 kN at 2.57 mm. Perfect bond gives
-  62.3 kN at 2.36 mm.
-- **Snap-back:** after the peak, load and midspan deflection decrease
-  together. The control of `u_y(618) - u_y(505)` follows this in 100 steps
-  of 200 to 400 iterations each, down to 41.0 kN at 1.91 mm (step 344), where
-  the analysis stops while the deflection is still decreasing. All 344 steps
-  converge.
-- **Failure pattern:** the diagonal crack runs from the loading plate
-  towards the bars at about x = 0.75-0.85 m. During the snap-back the strain
-  increments concentrate along this crack and its continuation through the
-  cover to the bottom face. The controlled opening above the bars grows only
-  by about 10 &micro;m over the 100 steps.
+  67.1 kN at 2.58 mm.
+- **Post-peak:** at step 282 (2.90 mm) the load drops from 52.7 to 50.0 kN,
+  when the diagonal crack opens along a band from x = 0.83 m, y = 0.13 m to
+  x = 0.94 m, y = 0.24 m and its tip reaches y = 0.31 m below the loading
+  plate. The analysis ends at 48.4 kN at 3.08 mm (step 300).
 
 ## Related work
 
