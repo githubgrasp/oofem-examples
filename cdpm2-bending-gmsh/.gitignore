@@ -1,0 +1,6 @@
+# Plots written by run.sh. oofem.out*, *.vtu, *.pvd, *.log and editor backups
+# are handled by the repo-root .gitignore. oofem.in is committed on purpose as
+# a fallback for users without Gmsh (run.sh regenerates it when Gmsh is
+# available), and ld.dat files are kept as precomputed results.
+ld.pdf
+single-element/ld.pdf

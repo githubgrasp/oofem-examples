@@ -1,0 +1,47 @@
+oofem.out
+Three-point bending, notched beam, plane stress, CDPM2 (Gmsh mesh)
+NonLinearStatic nmsteps 2 nsteps 1 profileopt 1 nmodules 1 contextOutputStep 1000
+nsteps 100 rtolv 1.e-3 stiffMode 2 maxiter 1000 controllmode 0 psi 0.0 hpcmode 2 hpc 4 3 1 4 1 hpcw 2 -1 1 reqIterations 80 steplength 1.e-6 minsteplength 1.e-8 donotfixload maxrestarts 1
+nsteps 200 rtolv 1.e-3 stiffMode 2 maxiter 10000 controllmode 0 psi 0.0 hpcmode 2 hpc 4 3 1 4 1 hpcw 2 -1 1 reqIterations 80 steplength 1.e-5 minsteplength 1.e-5 donotfixload maxrestarts 1
+vtkxml primvars 1 1 cellvars 1 13 tstep_step 1 domain_all
+domain 2dPlaneStress
+OutputManager tstep_all dofman_output {3 4 17}
+ncrosssect 3 nmat 3 nbc 3 nic 0 nltf 1 nset 6
+SimpleCS 1 thick 0.04 material 1 set 1
+SimpleCS 2 thick 0.04 material 2 set 2
+SimpleCS 3 thick 0.04 material 3 set 3
+con2dpm 1 d 0 E 35.6e9 n 0.172 talpha 0. fc 50.e6 ft 5.e6 wf 53.33e-6 hp 0.01 stype 1 damflag 1
+isole 2 d 0 n 0.172 e 35.6e9 talpha 0.
+isole 3 d 0 n 0.172 e 200.e9 talpha 0.
+BoundaryCondition 1 loadTimeFunction 1 dofs 2 1 2 values 2 0.0 0.0 set 4
+BoundaryCondition 2 loadTimeFunction 1 dofs 1 2 values 1 0.0 set 5
+NodalLoad 3 loadTimeFunction 1 dofs 2 1 2 components 2 0.0 1.0 set 6
+ConstantFunction 1 f(t) 1.0
+Set 1 elements
+Set 2 elements
+Set 3 elements
+Set 4 nodes
+Set 5 nodes
+Set 6 nodes
+
+# Gmsh physical groups -> OOFEM sets (UNV element type 91: linear triangle)
+group Concrete
+elemprop set 1
+etype[91] TrPlaneStress2D
+
+group Elastic
+elemprop set 2
+etype[91] TrPlaneStress2D
+
+group Steel
+elemprop set 3
+etype[91] TrPlaneStress2D
+
+group SupportL
+nodeprop set 4
+
+group SupportR
+nodeprop set 5
+
+group Load
+nodeprop set 6
