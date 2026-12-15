@@ -31,7 +31,10 @@ load-CMOD curves can be compared.
 | `single-element/` | step 2: one tetrahedron in uniaxial tension              |
 | `clean.sh`  | removes the generated files (keeps `oofem.in` and `ld.dat`)      |
 
-Commands below are typed in the Ubuntu terminal unless stated otherwise.
+Read this page on GitHub in your browser while you set things up: the
+example itself is only cloned in step 1.4, once Ubuntu and `git` are
+installed. Step 1.1 is done in Windows PowerShell; all other commands are
+typed in the Ubuntu terminal.
 
 ## 1. Installation
 
@@ -74,18 +77,23 @@ make -j4
 The build takes 10 to 20 minutes. For developing material models later, add a
 second folder `build-debug` with `-DCMAKE_BUILD_TYPE=Debug`.
 
-Put `oofem` and the tools on the `PATH` (once):
+Record where OOFEM is and put `oofem` and the tools on the `PATH` (once):
 
 ```bash
-echo 'export PATH=$HOME/oofem/build:$HOME/oofem/tools:$PATH' >> ~/.bashrc
+echo 'export OOFEM_SRC=$HOME/oofem' >> ~/.bashrc
+echo 'export PATH=$OOFEM_SRC/build:$OOFEM_SRC/tools:$PATH' >> ~/.bashrc
 source ~/.bashrc
 ```
+
+If you cloned OOFEM somewhere other than `~/oofem`, change `$HOME/oofem` in
+the first line. All later commands, and `run.sh`, find OOFEM through
+`OOFEM_SRC`.
 
 Check:
 
 ```bash
 oofem -v
-cd ~/oofem/tests/regression/sm
+cd $OOFEM_SRC/tests/regression/sm
 oofem -f Mises01.in
 ```
 
@@ -204,14 +212,14 @@ y), and so on.
 and converts it with `beam.ctrl` into a complete OOFEM input:
 
 ```bash
-python3 ~/oofem/tools/unv2oofem/gmsh2oofem.py --dim 2 beam.geo beam.ctrl oofem.in
+python3 $OOFEM_SRC/tools/unv2oofem/gmsh2oofem.py --dim 2 beam.geo beam.ctrl oofem.in
 ```
 
 It reports the number of nodes and elements (about 440 nodes and 820
 triangles). The element size can be changed without editing `beam.geo`:
 
 ```bash
-python3 ~/oofem/tools/unv2oofem/gmsh2oofem.py --dim 2 --setnumber lclig 0.01 beam.geo beam.ctrl oofem.in
+python3 $OOFEM_SRC/tools/unv2oofem/gmsh2oofem.py --dim 2 --setnumber lclig 0.01 beam.geo beam.ctrl oofem.in
 ```
 
 Open `oofem.in` in an editor: the records from `beam.ctrl` are at the top,
