@@ -1,0 +1,27 @@
+1. uniform humidity: strain -7.22000e-04, ksh*dh -7.22000e-04, error +0.000 %
+2. humidity over the depth, lattice against 1D solution
+   t =   1.00 d: mean difference +0.0165, rms 0.0187
+   t =   5.00 d: mean difference +0.0190, rms 0.0193
+   t =  20.00 d: mean difference +0.0119, rms 0.0122
+   t = 100.00 d: mean difference +0.0009, rms 0.0010
+   t = 101.00 d: mean difference -0.0206, rms 0.0401
+   t = 101.25 d: mean difference -0.0367, rms 0.0602
+   t = 105.00 d: mean difference -0.0000, rms 0.0000
+   t = 200.00 d: mean difference +0.0000, rms 0.0000
+3. strains in microstrain
+   (4. = drying with ahard 1.e-3)
+   t [d]   mean h   drying   ksh*dh   loaded-unloaded   basic creep       4.
+      0.0   0.980     -0.0     -0.0        7.23            7.39     -0.0
+      1.0   0.846   -206.4   -254.8       14.72           11.35   -206.4
+      5.0   0.732   -414.0   -471.0       19.81           12.22   -409.9
+     20.0   0.634   -618.9   -656.9       28.70           13.40   -608.0
+    100.0   0.600   -704.9   -721.8       36.36           15.58   -690.3
+    101.0   0.775   -315.4   -388.7       70.70           15.60   -249.1
+    105.0   0.980     32.7     -0.0       86.49           15.66    196.8
+    200.0   0.980     37.8      0.0       93.55           16.73    198.8
+5. single element: permanent share of the opening [%], plastic share in brackets
+   opening      ahard 1.e-2     ahard 1.e-3     ahard 1.e-4     ahard 1.e-5
+      1 um        93 ( 93)        90 ( 90)        44 ( 44)         5 (  5) 
+      3 um        98 ( 98)        92 ( 92)        24 ( 24)         3 (  3) 
+     10 um        99 ( 99)        74 ( 74)        10 ( 10)         1 (  1) 
+     30 um        99 ( 99)        38 ( 38)         4 (  4)         0 (  0) 

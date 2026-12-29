@@ -1,0 +1,33 @@
+oofem.out
+Single 3D lattice element in uniaxial tension, basic creep (MPS) loaded at 535 days
+NonLinearStatic nsteps 30 deltatfunction 3 finalt 1.e4 controllmode 1 refloadmode 1 rtolv 1.e-8 stiffMode 1 updateelasticstiffnessflag manrmsteps 1 maxiter 200 nmodules 0
+domain 3dLattice
+OutputManager tstep_all dofman_all element_all
+ndofman 2 nelem 1 ncrosssect 1 nmat 2 nbc 3 nic 0 nltf 3 nset 2
+node 1 coords 3 0.0 0.0 0.0
+node 2 coords 3 0.1 0.0 0.0
+# Square 0.1 x 0.1 m cross-section at mid-length (area 0.01 m2).
+lattice3D 1 nodes 2 1 2 crossSect 1 mat 2 polycoords 12 0.05 -0.05 -0.05  0.05 0.05 -0.05  0.05 0.05 0.05  0.05 -0.05 0.05
+latticecs 1 material 2
+# Basic creep, mix wc0p45 (aldgra26): q1..q4 in 1/Pa, scaled to the lattice
+# modulus E = 47.427 GPa. relMatAge 535: concrete is 535 days old at t = 0,
+# the age at the start of the wc0p45 corrosion tests in aldgra26.
+mps 1 d 0. lattice a1 0.296 a2 1.e-12 a3 1.e-12 talpha 0. referencetemperature 296. mode 1 q1 1.2112077142656E-11 q2 9.1063257035889E-11 q3 1.0829071783101E-12 q4 3.7050443204172E-12 stiffnessfactor 1. timefactor 1. lambda0 1. begoftimeofinterest 1.e-8 endoftimeofinterest 100000. relMatAge 535. CoupledAnalysisType 0
+latticeplasticitydamageviscoelastic 2 d 0 talpha 0. viscomat 1 calpha 0. e 47.427e9 a1 0.296 a2 1.e-12 ft 1.49e6 fc 29.9e6 wf 27.e-6 ahard 1.e-3 angle1 0.5 flow 0.25 timefactor 1. iter 100 tol 1.e-6 timedepfracturing fcm28 29.9 fib_s 0.38 stiffnessfactor 1.
+BoundaryCondition 1 loadTimeFunction 1 dofs 6 1 2 3 4 5 6 values 6 0 0 0 0 0 0 set 1
+BoundaryCondition 2 loadTimeFunction 1 dofs 5 2 3 4 5 6 values 5 0 0 0 0 0 set 2
+# 1 kN on 0.01 m2 = 0.1 MPa, applied in step 1 and then held constant.
+NodalLoad 3 loadTimeFunction 2 dofs 6 1 2 3 4 5 6 components 6 1.e3 0 0 0 0 0 set 2
+ConstantFunction 1 f(t) 1.
+# Load jumps from 0 to 1 within step 1 (t = -1e-6 to 0) and is then held.
+# With refloadmode 1 only the increment of this function is applied per step.
+PiecewiseLinFunction 2 nPoints 4 t 4 -1. -1.e-6 0. 1.e6 f(t) 4 0. 0. 1. 1.
+# Time step size [days] per step number. Step 1 (t = -1e-6 to 0) applies the
+# load; then 4 steps per decade from t = 1e-3 d to t = 1e4 d.
+PiecewiseLinFunction 3 nPoints 30 t 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 f(t) 30 1e-06 0.001 0.00077827941 0.0013839983 0.0024611356 0.0043765867 0.0077827941 0.013839983 0.024611356 0.043765867 0.077827941 0.13839983 0.24611356 0.43765867 0.77827941 1.3839983 2.4611356 4.3765867 7.7827941 13.839983 24.611356 43.765867 77.827941 138.39983 246.11356 437.65867 778.27941 1383.9983 2461.1356 4376.5867
+Set 1 nodes 1 1
+Set 2 nodes 1 2
+#%BEGIN_CHECK%
+#NODE number 2 dof 1 unknown d
+#TIME
+#%END_CHECK%

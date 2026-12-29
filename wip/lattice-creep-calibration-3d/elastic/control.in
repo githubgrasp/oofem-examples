@@ -1,0 +1,32 @@
+oofem.out
+3D lattice direct tension, elastic calibration of E and a1
+NonLinearStatic nsteps 1 deltat 1. controllmode 1 rtolv 1.e-8 stiffMode 0 maxiter 50 nmodules 1 lstype 4 smtype 8
+vtkxmllattice primvars 1 1 cellvars 2 138 139 tstep_all domain_all
+domain 3dLattice
+OutputManager tstep_all dofman_all
+ncrosssect 1 nmat 1 nbc 2 nic 0 nltf 1 nset 2
+latticecs 1 material 1
+# Lattice material for mix wc0p45 (aldgra26): E = 47.427 GPa, a1 = 0.296.
+# Target for the specimen: E_cm = 31.0 GPa (fib MC2010), nu = 0.2.
+latticelinearelastic 1 d 0 talpha 0. e 47.427e9 a1 0.296 a2 1.e-12
+# Control vertex 1 fully fixed (removes rigid-body motion).
+BoundaryCondition 1 loadTimeFunction 1 dofs 6 1 2 3 4 5 6 values 6 0 0 0 0 0 0 set 1
+# 1 MPa on the 20 x 10 mm section = 200 N on control vertex 2, along y.
+NodalLoad 2 loadTimeFunction 1 dofs 6 1 2 3 4 5 6 components 6 0. 200. 0. 0. 0. 0. set 2
+ConstantFunction 1 f(t) 1.
+Set 1 nodes 1 #@CTL1
+Set 2 nodes 1 #@CTL2
+#%BEGIN_CHECK%
+#NODE number #@CTL2 dof 2 unknown d
+#%END_CHECK%
+#@grid 3dSM
+#@mesher qhull
+#@diam 2.e-3
+#@perflag 3 0 0 0
+#@prism 1 box 6 0. 0. 0. 0.02 0.03 0.01 refine 1.
+#@controlvertex 1 coords 3 0.01 0.   0.005
+#@controlvertex 2 coords 3 0.01 0.03 0.005
+# End faces y = 0 and y = 30 mm follow their control vertex in y only, so the
+# faces stay plane but can contract laterally (no lateral restraint).
+#@slaveside 1 face 2 min dofs 2
+#@slaveside 2 face 2 max dofs 2

@@ -1,0 +1,72 @@
+oofem.out
+Single elements opened and unloaded: 4 values of ahard (materials) x 4 crack openings (load functions)
+NonLinearStatic nsteps 120 rtolv 1.e-6 stiffMode 1 controllmode 1 maxiter 500 nmodules 0
+domain 3dLattice
+OutputManager tstep_all dofman_all element_all
+ndofman 32 nelem 16 ncrosssect 4 nmat 4 nbc 5 nic 0 nltf 5
+node 1 coords 3 0. 0 0. bc 6 1 1 1 1 1 1
+node 2 coords 3 0.002 0 0. bc 6 2 1 1 1 1 1
+node 3 coords 3 0. 0.01 0. bc 6 1 1 1 1 1 1
+node 4 coords 3 0.002 0.01 0. bc 6 3 1 1 1 1 1
+node 5 coords 3 0. 0.02 0. bc 6 1 1 1 1 1 1
+node 6 coords 3 0.002 0.02 0. bc 6 4 1 1 1 1 1
+node 7 coords 3 0. 0.03 0. bc 6 1 1 1 1 1 1
+node 8 coords 3 0.002 0.03 0. bc 6 5 1 1 1 1 1
+node 9 coords 3 0. 0.04 0. bc 6 1 1 1 1 1 1
+node 10 coords 3 0.002 0.04 0. bc 6 2 1 1 1 1 1
+node 11 coords 3 0. 0.05 0. bc 6 1 1 1 1 1 1
+node 12 coords 3 0.002 0.05 0. bc 6 3 1 1 1 1 1
+node 13 coords 3 0. 0.06 0. bc 6 1 1 1 1 1 1
+node 14 coords 3 0.002 0.06 0. bc 6 4 1 1 1 1 1
+node 15 coords 3 0. 0.07 0. bc 6 1 1 1 1 1 1
+node 16 coords 3 0.002 0.07 0. bc 6 5 1 1 1 1 1
+node 17 coords 3 0. 0.08 0. bc 6 1 1 1 1 1 1
+node 18 coords 3 0.002 0.08 0. bc 6 2 1 1 1 1 1
+node 19 coords 3 0. 0.09 0. bc 6 1 1 1 1 1 1
+node 20 coords 3 0.002 0.09 0. bc 6 3 1 1 1 1 1
+node 21 coords 3 0. 0.1 0. bc 6 1 1 1 1 1 1
+node 22 coords 3 0.002 0.1 0. bc 6 4 1 1 1 1 1
+node 23 coords 3 0. 0.11 0. bc 6 1 1 1 1 1 1
+node 24 coords 3 0.002 0.11 0. bc 6 5 1 1 1 1 1
+node 25 coords 3 0. 0.12 0. bc 6 1 1 1 1 1 1
+node 26 coords 3 0.002 0.12 0. bc 6 2 1 1 1 1 1
+node 27 coords 3 0. 0.13 0. bc 6 1 1 1 1 1 1
+node 28 coords 3 0.002 0.13 0. bc 6 3 1 1 1 1 1
+node 29 coords 3 0. 0.14 0. bc 6 1 1 1 1 1 1
+node 30 coords 3 0.002 0.14 0. bc 6 4 1 1 1 1 1
+node 31 coords 3 0. 0.15 0. bc 6 1 1 1 1 1 1
+node 32 coords 3 0.002 0.15 0. bc 6 5 1 1 1 1 1
+lattice3D 1 nodes 2 1 2 crossSect 1 mat 1 polycoords 12 0.001 -0.001 -0.001 0.001 0.001 -0.001 0.001 0.001 0.001 0.001 -0.001 0.001
+lattice3D 2 nodes 2 3 4 crossSect 1 mat 1 polycoords 12 0.001 0.009 -0.001 0.001 0.011 -0.001 0.001 0.011 0.001 0.001 0.009 0.001
+lattice3D 3 nodes 2 5 6 crossSect 1 mat 1 polycoords 12 0.001 0.019 -0.001 0.001 0.021 -0.001 0.001 0.021 0.001 0.001 0.019 0.001
+lattice3D 4 nodes 2 7 8 crossSect 1 mat 1 polycoords 12 0.001 0.029 -0.001 0.001 0.031 -0.001 0.001 0.031 0.001 0.001 0.029 0.001
+lattice3D 5 nodes 2 9 10 crossSect 2 mat 2 polycoords 12 0.001 0.039 -0.001 0.001 0.041 -0.001 0.001 0.041 0.001 0.001 0.039 0.001
+lattice3D 6 nodes 2 11 12 crossSect 2 mat 2 polycoords 12 0.001 0.049 -0.001 0.001 0.051 -0.001 0.001 0.051 0.001 0.001 0.049 0.001
+lattice3D 7 nodes 2 13 14 crossSect 2 mat 2 polycoords 12 0.001 0.059 -0.001 0.001 0.061 -0.001 0.001 0.061 0.001 0.001 0.059 0.001
+lattice3D 8 nodes 2 15 16 crossSect 2 mat 2 polycoords 12 0.001 0.069 -0.001 0.001 0.071 -0.001 0.001 0.071 0.001 0.001 0.069 0.001
+lattice3D 9 nodes 2 17 18 crossSect 3 mat 3 polycoords 12 0.001 0.079 -0.001 0.001 0.081 -0.001 0.001 0.081 0.001 0.001 0.079 0.001
+lattice3D 10 nodes 2 19 20 crossSect 3 mat 3 polycoords 12 0.001 0.089 -0.001 0.001 0.091 -0.001 0.001 0.091 0.001 0.001 0.089 0.001
+lattice3D 11 nodes 2 21 22 crossSect 3 mat 3 polycoords 12 0.001 0.099 -0.001 0.001 0.101 -0.001 0.001 0.101 0.001 0.001 0.099 0.001
+lattice3D 12 nodes 2 23 24 crossSect 3 mat 3 polycoords 12 0.001 0.109 -0.001 0.001 0.111 -0.001 0.001 0.111 0.001 0.001 0.109 0.001
+lattice3D 13 nodes 2 25 26 crossSect 4 mat 4 polycoords 12 0.001 0.119 -0.001 0.001 0.121 -0.001 0.001 0.121 0.001 0.001 0.119 0.001
+lattice3D 14 nodes 2 27 28 crossSect 4 mat 4 polycoords 12 0.001 0.129 -0.001 0.001 0.131 -0.001 0.001 0.131 0.001 0.001 0.129 0.001
+lattice3D 15 nodes 2 29 30 crossSect 4 mat 4 polycoords 12 0.001 0.139 -0.001 0.001 0.141 -0.001 0.001 0.141 0.001 0.001 0.139 0.001
+lattice3D 16 nodes 2 31 32 crossSect 4 mat 4 polycoords 12 0.001 0.149 -0.001 0.001 0.151 -0.001 0.001 0.151 0.001 0.001 0.149 0.001
+latticecs 1 material 1
+latticecs 2 material 2
+latticecs 3 material 3
+latticecs 4 material 4
+latticeplastdam 1 d 0 talpha 0. e 47.427e9 a1 0.296 a2 1.e-12 ft 1.49e6 fc 29.9e6 angle1 0.5 flow 0.25 wf 27.e-6 ahard 1.e-2 iter 100 tol 1.e-6
+latticeplastdam 2 d 0 talpha 0. e 47.427e9 a1 0.296 a2 1.e-12 ft 1.49e6 fc 29.9e6 angle1 0.5 flow 0.25 wf 27.e-6 ahard 1.e-3 iter 100 tol 1.e-6
+latticeplastdam 3 d 0 talpha 0. e 47.427e9 a1 0.296 a2 1.e-12 ft 1.49e6 fc 29.9e6 angle1 0.5 flow 0.25 wf 27.e-6 ahard 1.e-4 iter 100 tol 1.e-6
+latticeplastdam 4 d 0 talpha 0. e 47.427e9 a1 0.296 a2 1.e-12 ft 1.49e6 fc 29.9e6 angle1 0.5 flow 0.25 wf 27.e-6 ahard 1.e-5 iter 100 tol 1.e-6
+BoundaryCondition 1 loadTimeFunction 1 prescribedvalue 0.
+BoundaryCondition 2 loadTimeFunction 2 prescribedvalue 1.
+BoundaryCondition 3 loadTimeFunction 3 prescribedvalue 1.
+BoundaryCondition 4 loadTimeFunction 4 prescribedvalue 1.
+BoundaryCondition 5 loadTimeFunction 5 prescribedvalue 1.
+ConstantFunction 1 f(t) 1.
+PiecewiseLinFunction 2 nPoints 3 t 3 0. 39. 119. f(t) 3 0. 1e-06 0.
+PiecewiseLinFunction 3 nPoints 3 t 3 0. 39. 119. f(t) 3 0. 3e-06 0.
+PiecewiseLinFunction 4 nPoints 3 t 3 0. 39. 119. f(t) 3 0. 1e-05 0.
+PiecewiseLinFunction 5 nPoints 3 t 3 0. 39. 119. f(t) 3 0. 3e-05 0.

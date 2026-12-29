@@ -1,0 +1,26 @@
+oofem.tm.out
+Uniform drying (high permeability), no load: strain must be ksh * change of humidity
+TransientTransport nsteps 9 deltat 1. alpha 1. rtolf 1.e-4 maxiter 100 lumped manrmsteps 1 nmodules 0 lstype 4 smtype 8
+domain 3dMassLatticeTransport
+OutputManager tsteps_out {9} dofman_all
+ncrosssect 1 nmat 1 nbc 1 nic 1 nltf 1 nset 1
+simpletransportcs 1 mat 1
+# Units N, m, Pa, days. Unknown: suction (positive). vis = 1.002e-3 Pa s in Pa day.
+# d multiplies the whole transport equation and does not affect the suction. In SI
+# units the fluxes are so small that the solver would only check the absolute error,
+# therefore d = 1.e9 instead of 1.e3 (masses in the output are 1.e6 times too large).
+latticetransmat 1 d 1.e9 k 1.e-14 vis 1.16e-8 thetas 0.0924 thetar 0. contype 1 m 0.4396 a 18.6237e6 kelvin 1.35290e+08
+# Suction on the drying faces z = 0 and z = 10 mm.
+BoundaryCondition 1 loadTimeFunction 1 prescribedvalue 1.
+InitialCondition 1 conditions 1 u 2.733224e+06 dofs 1 11 set 1
+# Humidity 0.98 -> 0.6 within 1 day.
+PiecewiseLinFunction 1 nPoints 3 t 3 0. 1. 1.e6 f(t) 3 2.733224e+06 6.910960e+07 6.910960e+07
+Set 1 allnodes
+#@grid 3dTM
+#@mesher qhull
+#@couplingflag
+#@diam 2.e-3
+#@perflag 3 0 0 0
+#@prism 1 box 6 0. 0. 0. 0.02 0.03 0.01 refine 1.
+#@nodebc 1 face 3 min
+#@nodebc 1 face 3 max
