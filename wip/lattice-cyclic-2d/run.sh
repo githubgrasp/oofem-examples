@@ -4,21 +4,17 @@
 set -e
 cd "$(dirname "$0")"
 
-echo "Single elements..."
-(cd elements && oofem -f oofem.in > std.out)
-
 echo "Generating lattice nodes and Voronoi tessellation..."
 generator mesh.in > stdMeshGenerator.out
 qvoronoi p Fv < nodes.dat > voronoi.dat
 
-# The cases are independent and run at the same time.
+# The two cases are independent and run at the same time.
 pids=()
-for case in cyclic cyclic-noclosure compression cyclic-ahard1e-3 cyclic-ahard1e-3-noclosure compression-ahard1e-3; do
+for case in cyclic cyclic-noclosure; do
   echo "Case '$case': assembling and running..."
   (
     cd "$case"
     converter control.in ../nodes.dat ../voronoi.dat > stdConverter.out
-    # the analysis stops by itself if a plasticity return fails (deldamage is not used)
     oofem -f oofem.in > std.out
     extractor.py -f oofem.in > ld.dat
   ) &

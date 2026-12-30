@@ -2,7 +2,7 @@
 
 > ⚠️ **Work in progress.** The material parameters are literature values, not a
 > calibration. Needs `oofem` and `converter` built from OOFEM commit
-> `bb64ace16` (29 December 2026) or later.
+> `8ae773483` (30 December 2026) or later.
 
 A 20 x 30 x 10 mm lattice specimen dries over its thickness of 10 mm from two
 opposite faces (relative humidity 0.98 to 0.6), and is rewetted after 100 days.
@@ -59,15 +59,15 @@ time and take about 5 minutes. `compare.py` writes `summary.txt`,
 
 - **Uniform humidity:** -722.0 microstrain, equal to k_sh (h - h0).
 - **Humidity profiles:** the lattice dries more slowly than the 1D solution
-  (`drying1d.py`), by up to 0.019 in mean humidity during drying and 0.037 during rewetting. Part of this comes from the
+  (`drying1d.py`), by up to 0.023 in mean humidity during drying and 0.020 during rewetting. Part of this comes from the
   time steps: at day 0.5 the difference drops from 0.006 to 0.003 with 12 times
   smaller steps.
 - **Shrinkage:** -705 microstrain after 100 days, -722 without cracks and creep.
 - **Rewetting:** the unloaded specimen ends 38 microstrain *longer* than it
-  started, and 199 longer with `ahard` 1.e-3. The extra length comes from cracks
+  started, and 195 longer with `ahard` 1.e-3. The extra length comes from cracks
   that open during drying and do not close fully.
 - **Load:** the strain due to 0.3 MPa is 36 microstrain after 100 days, against
-  16 for basic creep, and 86 at day 105, after rewetting. This includes
+  16 for basic creep, and 85 at day 105, after rewetting. This includes
   additional cracking, not only drying creep.
 
 ### Crack closure
@@ -86,7 +86,8 @@ does not show the split between plasticity and damage, rewetting does.
 
 ### Time steps during rewetting
 
-Strain at day 200 [microstrain]:
+Strain at day 200 [microstrain], calculated with OOFEM commit `bb64ace16`. The present
+version gives 38 and 195 for 60 steps:
 
 | Steps in total | 49 | **60 (used here)** | 86 | 138 |
 |---|---|---|---|---|
@@ -103,8 +104,6 @@ Strain at day 200 [microstrain]:
   also used for rewetting. The measured hysteresis is considerable.
 - Constant temperature, no heat of hydration, no self-desiccation. The example is
   for mature, ordinary concrete.
-- `latticetransmat` does not conserve water exactly over large time steps. This
-  affects the speed of rewetting, not the final state.
 - Cracks do not change the permeability (one-way coupling).
 - The specimen still expands slightly over a drying cycle. Concrete usually keeps
   part of its shrinkage, which the model does not include.

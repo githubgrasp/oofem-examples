@@ -1,18 +1,4 @@
-1. single elements (length 2 mm)
-   ahard   opening   damage   stress closed   stress at -2 um   stiffness ratio
-   1.e-4     0 um   0.0000       0.00 MPa      -37.79 MPa      100.00 %
-   1.e-4     3 um   0.9701     -12.37 MPa      -51.06 MPa      100.01 %
-   1.e-4    10 um   0.9941     -17.59 MPa      -56.28 MPa      100.01 %
-   1.e-4    27 um   0.9989     -21.63 MPa      -60.32 MPa       99.99 %
-   1.e-4    80 um   0.9999     -25.91 MPa      -64.60 MPa       99.99 %
-   1.e-3     0 um   0.0000       0.00 MPa      -33.88 MPa      100.00 %
-   1.e-3     3 um   0.7676     -51.43 MPa      -90.12 MPa      100.01 %
-   1.e-3    10 um   0.9810    -137.61 MPa     -176.30 MPa       99.92 %
-   1.e-3    27 um   0.9983    -205.23 MPa     -243.92 MPa      100.03 %
-   1.e-3    80 um   0.9999    -259.35 MPa     -298.04 MPa      100.03 %
-2. specimen 20 x 40 mm
-   ahard   closure   E [GPa]   ft [MPa]   closed   at -36 um   not cracked   stiffness ratio
-   1.e-4   yes       30.36      1.59     -2.28     -16.81       -22.66           93.7 %
-   1.e-4   no        30.36      1.59     -0.22      -2.53       -22.66            8.6 %
-   1.e-3   yes       30.36      1.62    -10.14     -20.69       -23.41           85.3 %
-   1.e-3   no        30.36      1.62     -3.33     -10.96       -23.41           29.1 %
+specimen 20 x 40 mm, 20 mm thick, stresses in MPa
+                      E [GPa]   peak in tension   at +20 um   closed   at -36 um   lowest   stiffness ratio
+   with closure        30.38              1.59        1.08    -2.28      -16.81   -19.96            93.1 %
+   without closure     30.38              1.59        1.08    -0.22       -2.53    -2.53             8.5 %

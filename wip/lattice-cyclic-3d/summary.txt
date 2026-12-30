@@ -1,0 +1,4 @@
+specimen 20 x 30 x 10 mm, stresses in MPa
+                      E [GPa]   peak in tension   at +20 um   closed   at -27 um   lowest   stiffness ratio
+   with closure        31.21              1.70        0.94    -2.23      -14.24   -14.31            88.3 %
+   without closure     31.21              1.70        0.94    -0.12       -1.53    -1.53             5.1 %

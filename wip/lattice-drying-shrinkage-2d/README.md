@@ -2,7 +2,7 @@
 
 > ⚠️ **Work in progress.** The material parameters are literature values, not a
 > calibration. Needs `oofem` and `converter` built from OOFEM commit
-> `a8e3a619d` (30 December 2026) or later.
+> `8ae773483` (30 December 2026) or later.
 
 2D version of [`lattice-drying-shrinkage-3d`](../lattice-drying-shrinkage-3d/), which
 runs in seconds instead of minutes. A 10 x 30 mm lattice specimen, 20 mm thick, dries
@@ -35,7 +35,6 @@ not depend on the dimension.
 | Lattice modulus `e` | 47.427 GPa | 38.5 GPa | Specimen modulus of 31.0 GPa in both |
 | `a1` | 0.296 | 0.296 | Gives a Poisson's ratio of 0.2 in 2D as well |
 | `q1` to `q4` | | 3D values x 47.427/38.5 | Same creep of the specimen |
-| `maxiter` (mechanics) | 200 | 5000 | See input notes |
 
 Over eight random meshes, the specimen modulus is 0.805 of the lattice modulus
 (standard deviation 0.015) and Poisson's ratio 0.20 (0.03). Both depend on the element
@@ -65,9 +64,9 @@ Axial strain in microstrain:
 |---|---|---|---|---|---|---|
 | 5 | -394 | -407 | -379 | -403 | 21 | 20 |
 | 100 | -700 | -705 | -652 | -690 | 39 | 36 |
-| 101 | -376 | -294 | -185 | -230 | 80 | 70 |
-| 105 | 35 | 33 | 227 | 192 | 88 | 85 |
-| 200 | 38 | 38 | 228 | 194 | 95 | 92 |
+| 101 | -376 | -294 | -184 | -229 | 81 | 70 |
+| 105 | 35 | 33 | 228 | 193 | 88 | 85 |
+| 200 | 38 | 38 | 229 | 195 | 95 | 92 |
 
 2D and 3D agree well at the end of drying and after rewetting with `ahard` 1.e-4. With
 `ahard` 1.e-3, the 2D specimen shrinks less and keeps more of its crack opening. The largest
@@ -75,7 +74,9 @@ differences are on day 101, while the specimen is being rewetted and the strain 
 
 ### Scatter and element size
 
-Six random meshes (seeds -1 to -6), mean and standard deviation in microstrain:
+Six random meshes (seeds -1 to -6), mean and standard deviation in microstrain. This study and the
+one with 1 mm elements were run with OOFEM commit `a8e3a619d`. For seed -1, the later version changes
+the strains by less than 2 microstrain.
 
 | Day | `ahard` 1.e-4 | `ahard` 1.e-3 |
 |---|---|---|
@@ -98,11 +99,6 @@ The scatter of `drying-loaded` was not determined.
 
 ## Input notes
 
-- `maxiter 5000`: `latticeplasticitydamageviscoelastic` has no 2D version of the secant
-  stiffness, so that the 2D analysis iterates with the elastic stiffness. With 200 iterations
-  several steps do not converge, and `StaggeredProblem` continues with only a warning.
-  Check that `std.out` reports 0 warnings. Tightening `rtolv` from 1.e-4 to 1.e-5 does not change
-  the strains.
 - The converter is run twice. The coupling numbers are written only by `#@grid 2dSMTM`, but
   there `#@nodebc` would also be applied to the mechanical nodes on the drying faces. The
   transport input is therefore written again with `#@grid 2dTM`. The numbering of the two is identical.
