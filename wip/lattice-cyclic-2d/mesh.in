@@ -1,0 +1,15 @@
+# Specimen 20 x 40 mm (x, y), loaded along y.
+# Random node distribution with minimum distance 2 mm.
+# The two control vertices sit at the centre of the loaded end faces.
+#@output nodes.dat
+#@domain 2
+#@diam 2.e-3
+#@maxiter 100000
+#@ranint -1
+#@perflag 2 0 0
+#@ranflag 1
+#@vertex 1 coords 2 -0.01 -0.01 refine 1. radius 0.
+#@vertex 2 coords 2  0.03  0.05 refine 1. radius 0.
+#@rect 1 box 4 0. 0. 0.02 0.04 refine 1.
+#@controlvertex 1 coords 2 0.01 0.
+#@controlvertex 2 coords 2 0.01 0.04

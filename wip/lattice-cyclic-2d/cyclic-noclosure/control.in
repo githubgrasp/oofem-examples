@@ -1,0 +1,33 @@
+oofem.out
+Tension to a crack opening of about 20 microns, then compression (ahard 1.e-4, without closure)
+NonLinearStatic nsteps 320 controllmode 1 rtolv 1.e-4 stiffMode 1 maxiter 5000 manrmsteps 1 nmodules 1 lstype 4 smtype 8
+vtkxmllattice primvars 1 1 cellvars 3 111 138 139 tstep_step 20 domain_all
+domain 2dLattice
+OutputManager tstep_all dofman_output {1 2}
+ncrosssect 1 nmat 1 nbc 2 nic 0 nltf 2 nset 2
+latticecs 1 material 1
+latticeplastdam 1 d 0. talpha 0. e 38.5e9 a1 0.296 a2 1.e-12 ft 1.49e6 fc 29.9e6 wf 27.e-6 ahard 1.e-4 angle1 0.5 flow 0.25 iter 100 tol 1.e-6
+# Control vertex 1 fully fixed (removes rigid-body motion).
+BoundaryCondition 1 loadTimeFunction 1 dofs 3 1 2 6 values 3 0. 0. 0. set 1
+# Prescribed displacement of control vertex 2 along y [m].
+BoundaryCondition 2 loadTimeFunction 2 dofs 1 2 values 1 1. set 2
+ConstantFunction 1 f(t) 1.
+# 0 -> +20 microns in 100 steps, back to 0 in 100 steps, then to -36 microns in 120 steps.
+PiecewiseLinFunction 2 nPoints 4 t 4 0. 100. 200. 320. f(t) 4 0. 20.e-6 0. -36.e-6
+Set 1 nodes 1 #@CTL1
+Set 2 nodes 1 #@CTL2
+#%BEGIN_CHECK%
+#NODE number #@CTL2 dof 2 unknown d
+#REACTION number #@CTL2 dof 2
+#%END_CHECK%
+#@grid 2dSM
+#@mesher qhull
+#@diam 2.e-3
+#@perflag 2 0 0
+#@thickness 0.02
+#@rect 1 box 4 0. 0. 0.02 0.04
+#@controlvertex 1 coords 2 0.01 0.
+#@controlvertex 2 coords 2 0.01 0.04
+# End faces y = 0 and y = 40 mm stay plane but can move laterally (no friction).
+#@slaveside 1 face 2 min dofs 2
+#@slaveside 2 face 2 max dofs 2

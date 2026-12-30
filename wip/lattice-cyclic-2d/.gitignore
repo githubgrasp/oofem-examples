@@ -1,0 +1,8 @@
+# oofem.out*, std.out and *.vtu are handled by the repo-root .gitignore.
+# elements/oofem.in is hand-written and ld.dat is kept as a result.
+nodes.dat
+voronoi.dat
+stdMeshGenerator.out
+stdConverter.out
+cyclic*/oofem.in
+compression*/oofem.in
