@@ -1,0 +1,36 @@
+oofem.sm.out
+Uniform drying (high permeability), no load: strain must be ksh * change of humidity
+NonLinearStatic nsteps 9 controllmode 1 refloadmode 1 rtolv 1.e-4 stiffMode 1 updateelasticstiffnessflag manrmsteps 1 maxiter 5000 nmodules 0 lstype 4 smtype 8
+domain 2dLattice
+OutputManager tstep_all dofman_output {1 2}
+ncrosssect 1 nmat 2 nbc 2 nic 0 nltf 2 nset 2
+latticecs 1 material 2
+# Creep parameters q1 to q4 of ../../lattice-creep-calibration-3d times 47.427/38.5, the
+# ratio of the lattice moduli in 3D and 2D. ksh and k3 are NOT scaled: the same free
+# strain in every element gives the same strain of the specimen.
+mps 1 d 0. lattice a1 0.296 a2 1.e-12 a3 1.e-12 talpha 0. referencetemperature 296. mode 1 q1 1.4920506043e-11 q2 1.1217810627e-10 q3 1.3340010064e-12 q4 4.5641334282e-12 stiffnessfactor 1. timefactor 1. lambda0 1. begoftimeofinterest 1.e-8 endoftimeofinterest 100000. relMatAge 28. CoupledAnalysisType 2 ksh 1.9e-3 k3 25. p 1000.
+latticeplasticitydamageviscoelastic 2 d 0 talpha 0. viscomat 1 calpha 0. e 38.5e9 a1 0.296 a2 1.e-12 ft 1.49e6 fc 29.9e6 wf 27.e-6 ahard 1.e-4 angle1 0.5 flow 0.25 timefactor 1. iter 100 tol 1.e-6 timedepfracturing fcm28 29.9 fib_s 0.38 stiffnessfactor 1.
+# Control vertex 1 fully fixed (removes rigid-body motion).
+BoundaryCondition 1 loadTimeFunction 1 dofs 3 1 2 6 values 3 0. 0. 0. set 1
+# Sustained load on control vertex 2 along y: none.
+NodalLoad 2 loadTimeFunction 2 dofs 3 1 2 6 components 3 0. 0. 0. set 2
+ConstantFunction 1 f(t) 1.
+# Load jumps from 0 to 1 in the first step and is then held.
+PiecewiseLinFunction 2 nPoints 3 t 3 0. 1.e-6 1.e6 f(t) 3 0. 1. 1.
+Set 1 nodes 1 #@CTL1
+Set 2 nodes 1 #@CTL2
+# 2dSMTM is needed for the coupling numbers. It also writes an oofem.tm.in, which run.sh
+# replaces with the one from control.tm.in (see README, input notes).
+#@grid 2dSMTM
+#@tmcontrol control.tm.in
+#@mesher qhull
+#@couplingflag
+#@diam 2.e-3
+#@perflag 2 0 0
+#@thickness 0.02
+#@rect 1 box 4 0. 0. 0.01 0.03
+#@controlvertex 1 coords 2 0.005 0.
+#@controlvertex 2 coords 2 0.005 0.03
+# End faces y = 0 and y = 30 mm stay plane but can contract laterally.
+#@slaveside 1 face 2 min dofs 2
+#@slaveside 2 face 2 max dofs 2

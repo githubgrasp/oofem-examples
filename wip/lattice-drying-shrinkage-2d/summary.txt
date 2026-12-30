@@ -1,0 +1,22 @@
+0. elastic specimen: E = 31.26 GPa, nu = 0.188, E_lattice/E = 1.232
+1. uniform humidity: strain -7.22000e-04, ksh*dh -7.22000e-04, error +0.000 %
+2. humidity over the depth, lattice against 1D solution
+   t =   1.00 d: mean difference +0.0211, rms 0.0232
+   t =   5.00 d: mean difference +0.0304, rms 0.0307
+   t =  20.00 d: mean difference +0.0186, rms 0.0190
+   t = 100.00 d: mean difference +0.0012, rms 0.0013
+   t = 101.00 d: mean difference -0.0217, rms 0.0436
+   t = 101.25 d: mean difference -0.0359, rms 0.0644
+   t = 105.00 d: mean difference -0.0000, rms 0.0000
+   t = 200.00 d: mean difference +0.0000, rms 0.0000
+3. strains in microstrain
+   (4. = drying with ahard 1.e-3)
+   t [d]   mean h   drying   ksh*dh   loaded-unloaded   basic creep       4.
+      0.0   0.980     -0.0     -0.0        7.22            7.38     -0.0
+      1.0   0.846   -204.3   -254.8       16.66           11.33   -204.4
+      5.0   0.732   -393.5   -471.0       21.41           12.20   -378.5
+     20.0   0.634   -602.6   -656.9       30.84           13.38   -567.2
+    100.0   0.600   -700.0   -721.8       39.35           15.55   -652.0
+    101.0   0.775   -376.4   -388.7       80.34           15.57   -185.4
+    105.0   0.980     34.9     -0.0       88.10           15.63    226.7
+    200.0   0.980     38.0      0.0       94.90           16.70    227.7

@@ -1,0 +1,27 @@
+oofem.out
+2D lattice direct tension, elastic calibration of E and a1
+LinearStatic nsteps 1 nmodules 0
+domain 2dLattice
+OutputManager tstep_all dofman_all
+ncrosssect 1 nmat 1 nbc 2 nic 0 nltf 1 nset 2
+latticecs 1 material 1
+# Target for the specimen: E_cm = 31.0 GPa, nu = 0.2, as in ../../lattice-creep-calibration-3d.
+latticelinearelastic 1 d 0. talpha 0. e 38.5e9 a1 0.296 a2 1.e-12
+# Control vertex 1 fully fixed (removes rigid-body motion).
+BoundaryCondition 1 loadTimeFunction 1 dofs 3 1 2 6 values 3 0. 0. 0. set 1
+# 1 MPa on 10 x 20 mm = 200 N on control vertex 2, along y.
+NodalLoad 2 loadTimeFunction 1 dofs 3 1 2 6 components 3 0. 200. 0. set 2
+ConstantFunction 1 f(t) 1.
+Set 1 nodes 1 #@CTL1
+Set 2 nodes 1 #@CTL2
+#@grid 2dSM
+#@mesher qhull
+#@diam 2.e-3
+#@perflag 2 0 0
+#@thickness 0.02
+#@rect 1 box 4 0. 0. 0.01 0.03
+#@controlvertex 1 coords 2 0.005 0.
+#@controlvertex 2 coords 2 0.005 0.03
+# End faces y = 0 and y = 30 mm stay plane but can contract laterally.
+#@slaveside 1 face 2 min dofs 2
+#@slaveside 2 face 2 max dofs 2

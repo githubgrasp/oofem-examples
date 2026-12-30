@@ -1,0 +1,8 @@
+nodes.dat
+voronoi.dat
+stdMeshGenerator.out
+stdConverter*.out
+elastic/oofem.in
+*/oofem.sm.in
+*/oofem.tm.in
+oofem.*.out*
